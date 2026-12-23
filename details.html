@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#d94e69">
+  <meta name="description" content="Your Christmas Eve ride has arrived.">
+  <title>Your Ride Is Here</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500;1,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="dinner-sim.css">
+  <script src="pages.js" defer></script>
+  <script src="dinner-sim.js" defer></script>
+</head>
+<body class="dinner-page car-page">
+  <main class="dinner-shell car-shell">
+    <header class="scene-header">
+      <a class="scene-brand" href="index.html"><span aria-hidden="true">✦</span> Christmas Date kumbaga</a>
+    </header>
+
+    <section class="car-layout" id="car-arrival" aria-labelledby="car-title">
+      <div class="car-copy">
+        <p class="scene-eyebrow"></p>
+        <h1 id="car-title">I’m here<br><em>to take you out.</em></h1>
+      </div>
+
+      <div class="car-stage">
+        <span class="scene-moon" aria-hidden="true">✦</span>
+        <span class="scene-star scene-star-one" aria-hidden="true">✧</span>
+        <span class="scene-star scene-star-two" aria-hidden="true">✦</span>
+        <div class="road-glow" aria-hidden="true"></div>
+        <div class="road-line" aria-hidden="true"></div>
+        <button class="car-button" id="car-button" type="button" aria-label="Enter the car with me and start the ride" disabled>
+          <svg class="car-illustration" viewBox="0 0 640 270" aria-hidden="true">
+            <defs>
+              <clipPath id="passenger-window-clip">
+                <path d="M222 72h66v46H180Z"/>
+              </clipPath>
+              <clipPath id="driver-window-clip">
+                <path d="M296 72h55l35 46h-90Z"/>
+              </clipPath>
+            </defs>
+            <ellipse cx="320" cy="228" rx="255" ry="24" fill="#6f2e43" opacity=".16"/>
+            <path d="M92 174c8-30 28-48 61-57l55-61c12-14 29-22 48-22h137c20 0 39 9 52 25l46 58c35 7 59 25 68 58l7 31H74l18-32Z" fill="#c92e4d"/>
+            <path d="m223 68-48 54h221l-42-55a23 23 0 0 0-19-9H244c-8 0-15 3-21 10Z" fill="#ffe5e8"/>
+            <image class="passenger-photo" href="images/her.jfif" x="174" y="62" width="123" height="72" preserveAspectRatio="xMidYMid meet" clip-path="url(#passenger-window-clip)"/>
+            <image class="driver-photo" href="images/me2.jpg" x="290" y="62" width="105" height="72" preserveAspectRatio="xMidYMid meet" clip-path="url(#driver-window-clip)"/>
+            <path d="m223 68-48 54h221l-42-55a23 23 0 0 0-19-9H244c-8 0-15 3-21 10Z" fill="none" stroke="#f2bd59" stroke-width="7" stroke-linejoin="round"/>
+            <path d="M397 63h-29l43 59h72l-40-49a60 60 0 0 0-46-10Z" fill="none" stroke="#f2bd59" stroke-width="7" stroke-linejoin="round"/>
+            <path d="M105 168h445" stroke="#a91d3b" stroke-width="10" stroke-linecap="round"/>
+            <path d="M120 159h-30c-10 0-18 8-18 18v12h43l18-30Z" fill="#f2bd59"/>
+            <path d="M544 159h30c10 0 18 8 18 18v12h-42l-19-30Z" fill="#fff1dc"/>
+            <path d="M185 197h270" stroke="#f2bd59" stroke-width="9" stroke-linecap="round"/>
+            <circle cx="181" cy="199" r="44" fill="#6f2e43"/>
+            <circle cx="181" cy="199" r="23" fill="#f2bd59"/>
+            <circle cx="181" cy="199" r="9" fill="#fff1dc"/>
+            <circle cx="465" cy="199" r="44" fill="#6f2e43"/>
+            <circle cx="465" cy="199" r="23" fill="#f2bd59"/>
+            <circle cx="465" cy="199" r="9" fill="#fff1dc"/>
+            <path d="M97 176h33m414 0h31" stroke="#fff1dc" stroke-width="8" stroke-linecap="round"/>
+            <path d="M292 76v39" stroke="#f2bd59" stroke-width="6" stroke-linecap="round"/>
+            <path d="M298 89h26" stroke="#f2bd59" stroke-width="5" stroke-linecap="round"/>
+          </svg>
+          <span class="car-prompt" id="car-prompt">Enter the car with me <span aria-hidden="true">→</span></span>
+        </button>
+      </div>
+    </section>
+    <audio class="background-audio" id="car-horn" preload="auto">
+      <source src="music/Sound%20Effect%20Car%20Horn%20Sound%20(No%20Copyright).mp3" type="audio/mpeg">
+    </audio>
+    <audio class="background-audio" id="background-music" preload="none" loop data-track-id="smooth-jazz" data-track-title="Smooth Jazz" data-autoplay="true" data-autoplay-continuation="true">
+      <source src="music/smooth%20jazz.mp3" type="audio/mpeg">
+    </audio>
+    <button class="music-toggle" id="music-toggle" type="button" aria-pressed="false" aria-label="Play Smooth Jazz">
+      <span class="music-toggle-icon" aria-hidden="true">♫</span>
+      <span class="music-toggle-text">play Smooth Jazz</span>
+    </button>
+  </main>
+</body>
+</html>

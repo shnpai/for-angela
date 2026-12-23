@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#d94e69">
+  <meta name="description" content="A cozy Christmas Eve dinner, made for two.">
+  <title>Our Christmas Eve Dinner</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500;1,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="dinner-sim.css">
+  <script src="pages.js" defer></script>
+  <script src="dinner-sim.js" defer></script>
+</head>
+<body class="dinner-page restaurant-page">
+  <main class="dinner-shell restaurant-shell">
+    <header class="scene-header">
+      <a class="scene-brand" href="index.html"><span aria-hidden="true">✦</span> DATE! DATE! DATE!</a>
+      <span class="scene-date">us</span>
+    </header>
+
+    <div class="restaurant-card">
+      <div class="restaurant-topline">
+        <span class="restaurant-mark" aria-hidden="true">✿</span>
+        <span id="chapter-label">· Chapter 1 of 4</span>
+        <span class="restaurant-mark" aria-hidden="true">✿</span>
+      </div>
+
+      <section class="restaurant-stage" id="seat-stage" aria-labelledby="seat-title">
+        <div class="arrival-layout">
+          <div class="restaurant-copy">
+            <p class="scene-eyebrow">We made it</p>
+            <h1 id="seat-title">Welcome to<br><em>our little corner.</em></h1>
+            <p class="scene-lead">The room is glowing, the Christmas playlist is soft, and I saved you the coziest seat.</p>
+            <button class="primary-button" id="sit-button" type="button">Would you sit with me? <span aria-hidden="true">(>ᴗ•)</span></button>
+          </div>
+          <div class="restaurant-art" aria-hidden="true">
+            <span class="restaurant-window"></span>
+            <span class="restaurant-lamp"></span>
+            <span class="restaurant-chair chair-one"></span>
+            <span class="restaurant-chair chair-two"></span>
+            <span class="restaurant-table"></span>
+            <span class="table-candle">🕯️</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="restaurant-stage" id="flowers-stage" aria-label="Tulips" hidden>
+        <div class="flowers-layout">
+          <div class="bouquet-art">
+            <span class="bouquet-spark spark-one" aria-hidden="true">✦</span>
+            <span class="bouquet-spark spark-two" aria-hidden="true">·</span>
+            <span class="bouquet-spark spark-three" aria-hidden="true">✦</span>
+            <span class="bouquet-spark spark-four" aria-hidden="true">♡</span>
+            <svg class="tulip-bouquet" viewBox="0 0 380 360" role="img" aria-labelledby="bouquet-title">
+              <title id="bouquet-title">A bouquet of tulips</title>
+              <path class="bouquet-stem stem-one" d="M183 300c2-62-45-91-55-151"/>
+              <path class="bouquet-stem stem-two" d="M190 302c-4-66-8-112-5-183"/>
+              <path class="bouquet-stem stem-three" d="M198 302c13-62 45-107 60-164"/>
+              <path class="bouquet-stem stem-four" d="M179 302c-27-48-71-71-96-104"/>
+              <path class="bouquet-stem stem-five" d="M202 302c27-44 68-64 91-102"/>
+              <path class="bouquet-leaf" d="M169 243c-46-6-67-35-68-61 36 4 60 24 68 61Z"/>
+              <path class="bouquet-leaf" d="M207 250c43-20 65-10 79 9-30 20-58 17-79-9Z"/>
+              <path class="bouquet-leaf" d="M187 226c-34-26-37-54-25-72 29 22 39 44 25 72Z"/>
+              <path class="bouquet-paper" d="m97 206 96 69 96-69-30 116H128l-31-116Z"/>
+              <path class="bouquet-paper-fold" d="m97 206 96 69 96-69-63 116h-34L97 206Z"/>
+              <g class="tulip-head tulip-one"><path d="M102 154c-19-22-9-53 10-66 3 19 14 29 21 34 8-11 13-21 13-39 24 20 24 51 3 71-15 14-34 13-47 0Z" fill="#d94e69"/></g>
+              <g class="tulip-head tulip-two"><path d="M167 123c-21-26-9-62 14-78 3 23 14 34 22 40 9-13 14-25 14-47 27 23 26 60 2 82-17 16-39 16-52 3Z" fill="#ec5f73"/></g>
+              <g class="tulip-head tulip-three"><path d="M231 147c-19-24-9-57 12-72 3 21 13 32 20 37 8-12 13-23 13-43 25 21 24 55 2 76-16 15-36 15-47 2Z" fill="#c92e4d"/></g>
+              <g class="tulip-head tulip-four"><path d="M68 193c-16-20-7-48 10-60 2 18 11 27 17 31 7-10 11-19 11-36 21 18 20 46 1 64-13 12-30 12-39 1Z" fill="#f27f8e"/></g>
+              <g class="tulip-head tulip-five"><path d="M273 191c-17-21-7-49 10-62 3 18 12 27 18 32 7-11 11-20 11-37 21 18 21 47 1 65-13 12-30 12-40 2Z" fill="#e84f6d"/></g>
+              <path class="bouquet-ribbon" d="M169 266c14-8 33-8 48 0l-6 28c-11-8-25-8-36 0l-6-28Z"/>
+              <path class="ribbon-tail" d="m177 290-18 39 27-9 10 21 7-43m7-8 20 38-28-7-8 19-4-44"/>
+            </svg>
+          </div>
+          <div class="flowers-copy">
+            <p class="flower-message" id="flower-message" aria-live="polite">For you, baby</p>
+            <button class="primary-button" id="give-tulips" type="button"><span id="tulip-button-label">Take it</span></button>
+          </div>
+        </div>
+      </section>
+
+      <section class="restaurant-stage table-stage" id="table-stage" aria-label="Our table for two" hidden>
+        <div class="table-for-two">
+          <span class="table-scene-window" aria-hidden="true"></span>
+          <div class="table-seat table-seat-you">
+            
+            <img src="images/her.jfif" alt="Your photo at our dinner table">
+          </div>
+          <div class="dinner-table-center">
+            <button class="table-menu-card" id="table-order-next" type="button">
+              <span class="table-menu-kicker">Christmas Eve</span>
+              <strong>Dinner Menu</strong>
+              <span class="table-menu-action">Open menu <span aria-hidden="true">→</span></span>
+            </button>
+          </div>
+          <div class="table-seat table-seat-me">
+            
+            <img src="images/me2.jpg" alt="My photo at our dinner table">
+          </div>
+        </div>
+      </section>
+
+      <section class="restaurant-stage order-stage" id="order-stage" aria-labelledby="order-title" hidden>
+        <div class="printed-menu">
+          <header class="menu-heading">
+            <p class="menu-kicker">Christmas Eve</p>
+            <h1 id="order-title">Dinner Menu</h1>
+            <p class="menu-instruction">Choose two mains, two sides, and a wine pairing if you like.</p>
+          </header>
+
+          <div class="menu-section">
+            <p class="menu-label">Main courses <span>Choose two</span></p>
+            <div class="main-menu" role="group" aria-label="Choose two main dishes">
+              <button class="dish-card" type="button" data-main="seafood-boil" data-label="Seafood boil" aria-pressed="false">
+                <span class="menu-photo-placeholder" aria-hidden="true"><img src="https://tse1.mm.bing.net/th/id/OIP.Tw38jN9hEt_ViH_XUreiYgHaHa?r=0&rs=1&pid=ImgDetMain&o=7&rm=3" alt=""><span>🦐</span><small>PHOTO</small></span>
+                <span class="dish-copy"><strong>Seafood boil</strong><small>Butter, gentle spice, sweet corn.</small></span>
+                <span class="choice-check" aria-hidden="true">♡</span>
+              </button>
+              <button class="dish-card" type="button" data-main="tofu-sisig" data-label="Tofu sisig" aria-pressed="false">
+                <span class="menu-photo-placeholder" aria-hidden="true"><img src="https://iankewks.com/wp-content/uploads/2022/08/IMG_6477.jpg" alt=""><span>🍲</span><small>PHOTO</small></span>
+                <span class="dish-copy"><strong>Tofu sisig</strong><small>Crispy tofu, red onion, calamansi.</small></span>
+                <span class="choice-check" aria-hidden="true">♡</span>
+              </button>
+              <button class="dish-card" type="button" data-main="garlic-butter-shrimp" data-label="Garlic butter shrimp" aria-pressed="false">
+                <span class="menu-photo-placeholder" aria-hidden="true"><img src="https://www.jocooks.com/wp-content/uploads/2021/09/garlic-butter-shrimp-1-10.jpg" alt=""><span>🍤</span><small>PHOTO</small></span>
+                <span class="dish-copy"><strong>Garlic butter shrimp</strong><small>Sauteed shrimp, parsley, toasted garlic.</small></span>
+                <span class="choice-check" aria-hidden="true">♡</span>
+              </button>
+              <button class="dish-card" type="button" data-main="grilled-salmon" data-label="Grilled salmon" aria-pressed="false">
+                <span class="menu-photo-placeholder" aria-hidden="true"><img src="https://tse4.mm.bing.net/th/id/OIP.xHRPMupnAtR6AiGApjbCOAHaLH?r=0&rs=1&pid=ImgDetMain&o=7&rm=3" alt=""><span>🐟</span><small>PHOTO</small></span>
+                <span class="dish-copy"><strong>Grilled salmon</strong><small>Citrus herbs and seasonal greens.</small></span>
+                <span class="choice-check" aria-hidden="true">♡</span>
+              </button>
+              <button class="dish-card" type="button" data-main="chicken-inasal" data-label="Chicken inasal" aria-pressed="false">
+                <span class="menu-photo-placeholder" aria-hidden="true"><img src="https://kusinasecrets.com/wp-content/uploads/2024/10/u3317447599_Filipino_chicken_inasal_on_a_banana_leaf-lined_wo_23c3398b-77a7-40b7-8c94-51c24f7c181d_1-1-780x780.png" alt=""><span>🍗</span><small>PHOTO</small></span>
+                <span class="dish-copy"><strong>Chicken inasal</strong><small>Smoky, tangy, with garlic rice.</small></span>
+                <span class="choice-check" aria-hidden="true">♡</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="menu-section">
+            <p class="menu-label">Sides <span>Choose two</span></p>
+            <div class="side-menu" role="group" aria-label="Choose two sides">
+              <button class="side-card" type="button" data-side="garlic-rice" data-label="Garlic rice" aria-pressed="false"><span aria-hidden="true">🍚</span><strong>Garlic rice</strong></button>
+              <button class="side-card" type="button" data-side="buttered-corn" data-label="Buttered corn" aria-pressed="false"><span aria-hidden="true">🌽</span><strong>Buttered corn</strong></button>
+              <button class="side-card" type="button" data-side="calamansi" data-label="Calamansi" aria-pressed="false"><span aria-hidden="true">🍋</span><strong>Calamansi</strong></button>
+              <button class="side-card" type="button" data-side="chili-butter" data-label="Chili butter" aria-pressed="false"><span aria-hidden="true">🌶️</span><strong>Chili butter</strong></button>
+              <button class="side-card" type="button" data-side="garlic-bread" data-label="Garlic bread" aria-pressed="false"><span aria-hidden="true">🥖</span><strong>Garlic bread</strong></button>
+              <button class="side-card" type="button" data-side="roasted-vegetables" data-label="Roasted vegetables" aria-pressed="false"><span aria-hidden="true">🥕</span><strong>Roasted vegetables</strong></button>
+            </div>
+          </div>
+
+          <div class="menu-section">
+            <p class="menu-label">Wine pairing <span>Optional · choose one</span></p>
+            <div class="wine-menu" role="group" aria-label="Choose an optional wine pairing">
+              <button class="wine-card" type="button" data-wine="red-wine" data-label="Red wine" aria-pressed="false"><span aria-hidden="true">🍷</span><span><strong>Red</strong><small>Bold and berry-forward</small></span></button>
+              <button class="wine-card" type="button" data-wine="white-wine" data-label="White wine" aria-pressed="false"><span aria-hidden="true">🥂</span><span><strong>White</strong><small>Crisp with citrus notes</small></span></button>
+              <button class="wine-card" type="button" data-wine="rose-wine" data-label="Rose wine" aria-pressed="false"><span aria-hidden="true">🌸</span><span><strong>Rose</strong><small>Light and softly fruity</small></span></button>
+            </div>
+          </div>
+
+          <div class="order-bottom">
+            <p class="game-status" id="order-status" aria-live="polite">Choose two mains and two sides.</p>
+            <button class="primary-button" id="place-order" type="button" disabled>Place our order <span aria-hidden="true">→</span></button>
+          </div>
+        </div>
+      </section>
+
+      <section class="restaurant-stage receipt-stage" id="receipt-stage" aria-labelledby="receipt-title" hidden>
+        <div class="receipt-sparkles" aria-hidden="true">✦　✧　✦</div>
+        <p class="scene-eyebrow">Order confirmed</p>
+        <h1 id="receipt-title">Dinner for two,<br><em>coming right up.</em></h1>
+        <div class="order-ticket">
+          <span class="ticket-heading">CHRISTMAS EVE · TABLE FOR TWO</span>
+          <div class="ticket-line"><span>Mains</span><strong id="receipt-main">—</strong></div>
+          <div class="ticket-line"><span>Sides</span><strong id="receipt-sides">—</strong></div>
+          <div class="ticket-line"><span>Wine pairing</span><strong id="receipt-wine">No wine</strong></div>
+          <div class="ticket-footer">Made sweeter by being here with you. ♡</div>
+        </div>
+      </section>
+
+      <section class="restaurant-stage letter-scene" id="letter-stage" aria-labelledby="letter-scene-title" hidden>
+        <p class="scene-eyebrow">A little moment, just for us</p>
+        <h1 id="letter-scene-title">Dinner can wait.<br><em>I have something for you.</em></h1>
+        <div class="letter-table-scene" id="letter-table-scene">
+          <div class="letter-person letter-person-her">
+            <div class="talk-bubble" id="her-bubble" aria-hidden="true"><span></span><span></span><span></span></div>
+            <img src="images/her.jfif" alt="Her, sitting across the table">
+          </div>
+          <div class="letter-table-center">
+            <div class="served-meal" id="served-meal" hidden>
+              <p class="served-caption">Our dinner is served</p>
+              <ul class="served-plate" id="served-plate" aria-label="Selected dishes"></ul>
+            </div>
+            <div class="letter-envelope-wrap" id="letter-envelope-wrap" hidden>
+              <button class="love-letter" id="love-letter" type="button" aria-label="Open the letter">
+                <span class="letter-seal" aria-hidden="true">♥</span>
+                <span class="letter-label">A letter for you</span>
+                <span class="letter-hint">click to open</span>
+              </button>
+              <article class="letter-message" id="letter-message" aria-live="polite" hidden>
+                <button class="letter-close" id="letter-close" type="button" aria-label="Close the letter"><span aria-hidden="true">×</span></button>
+                <div class="letter-ornament" aria-hidden="true">❦</div>
+                <p class="letter-to">Hello, baby!</p>
+                <p class="letter-body-copy">First of alll, MERRY CHRISTMAS MY BABYYYYY! </p>
+                <p class="letter-body-copy">I just want you to know how happy I am that I met you. Ever since you came into my life, my days have felt a little lighter and more exciting. I always look forward to our daily talks, even when all we do is annoy each other for absolutely no reason.</p>
+                <p class="letter-body-copy">I genuinely enjoy your presence and how weirdly comforting you are. I also admire how mature you can be despite our constant playful bickering. Honestly, I never expected our dynamic to turn out this way, but I've been enjoying every bit of it.</p>
+                <p class="letter-body-copy">I didn't expect that we'd still be talking since November, let alone that you'd become someone I'd look forward to talking to every day. I'm really grateful that we crossed paths, and I hope you know that I appreciate even the smallest moments we share.</p>
+                <p class="letter-body-copy">I don't want to rush anything. I simply want to keep getting to know you, make more memories with you, laugh with you, and see where this takes us. I hope I can also be someone who makes your days a little better, just as you've made mine.</p>
+                <p class="letter-body-copy">Thank you for being you, and for making these past few months something worth looking forward to. Also, thank you for putting up with my teasing and constant attempts to get a reaction out of you (which I will absolutely continue doing, by the way). WHAHAHAHAH</p>
+                <p class="letter-body-copy">Here's to more conversations, laughter, playful bickering, and memories together.</p>
+                <p class="letter-body-copy">Merry Christmas again, baby! I'm really, really glad I met you. </p>
+                <p class="letter-signoff">With lots of affection,<br>your babyyyy</p>
+              </article>
+            </div>
+          </div>
+          <div class="letter-person letter-person-me">
+            <div class="talk-bubble" id="me-bubble" aria-hidden="true"><span></span><span></span><span></span></div>
+            <button class="letter-exclamation" id="letter-exclamation" type="button" aria-label="I have one more thing to give you" hidden>!</button>
+            <img src="images/me2.jpg" alt="Me, sitting across the table">
+          </div>
+        </div>
+        <button class="secondary-button" id="restart-dinner-letter" type="button" hidden>Relive our little evening <span aria-hidden="true">↻</span></button>
+      </section>
+    </div>
+
+    <div class="seat-transition" id="seat-transition" role="status" aria-live="polite" aria-hidden="true" hidden>
+      <div class="seat-transition-card">
+        <p class="scene-eyebrow">Making room for you</p>
+        <h2>Pulling out your chair</h2>
+        <div class="chair-motion" aria-hidden="true">
+          <span class="chair-motion-track"></span>
+          <svg class="transition-chair" viewBox="0 0 220 190">
+            <ellipse cx="110" cy="169" rx="72" ry="11" fill="#6f2e43" opacity=".14"/>
+            <g class="moving-chair">
+              <path d="M72 25c0-9 7-16 16-16h44c9 0 16 7 16 16v65H72V25Z" fill="#d94e69" stroke="#a91d3b" stroke-width="7"/>
+              <path d="M82 34h56v42H82z" fill="#ffe5e8" opacity=".8"/>
+              <path d="M62 88h96c8 0 14 6 14 14v13H48v-13c0-8 6-14 14-14Z" fill="#f2bd59" stroke="#a91d3b" stroke-width="7"/>
+              <path d="m64 114-11 48m102-48 12 48" fill="none" stroke="#6f2e43" stroke-width="9" stroke-linecap="round"/>
+              <path d="M84 114v45m53-45v45" fill="none" stroke="#a84c65" stroke-width="7" stroke-linecap="round"/>
+              <path d="M44 162h27m82 0h27" stroke="#6f2e43" stroke-width="8" stroke-linecap="round"/>
+            </g>
+          </svg>
+        </div>
+        <div class="transition-progress" aria-hidden="true"><span></span></div>
+      </div>
+    </div>
+
+    <footer class="restaurant-footer"><strong>(｡˃ ᵕ ˂ )</strong></footer>
+    <audio class="background-audio" id="background-music" preload="none" loop data-track-id="smooth-jazz" data-track-title="Smooth Jazz" data-autoplay-continuation="true">
+      <source src="music/smooth%20jazz.mp3" type="audio/mpeg">
+    </audio>
+    <button class="music-toggle" id="music-toggle" type="button" aria-pressed="false" aria-label="Play Smooth Jazz">
+      <span class="music-toggle-icon" aria-hidden="true">♫</span>
+      <span class="music-toggle-text">play</span>
+    </button>
+  </main>
+</body>
+</html>

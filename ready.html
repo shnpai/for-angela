@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#d94e69">
+  <meta name="description" content="The very important readiness check before the Christmas surprise.">
+  <title>Ready Ka Na Ba?</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500;1,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="pages.css">
+  <script src="pages.js" defer></script>
+</head>
+<body>
+  <main class="page-screen ready-screen">
+    <div class="ready-copy">
+      <p class="jejee-eyebrow">christmas eve date!!!</p>
+      <h1 id="ready-title">READY KA<br><em>NA BA?</em></h1>
+      <p class="ready-message" id="ready-message" aria-live="polite">subukan mo lang mag not yet</p>
+      <div class="ready-buttons" id="ready-choices" role="group" aria-label="Answer the readiness question">
+        <button class="ready-choice ready-yes" type="button" data-ready-choice="yes" aria-disabled="true"><span class="ready-label">READY NA!</span> <span aria-hidden="true">♡</span></button>
+        <button class="ready-choice ready-no" type="button" data-ready-choice="no"><span class="ready-label">NOT YET</span> <span aria-hidden="true">✦</span></button>
+      </div>
+      <a class="page-button ready-unlock" id="ready-unlock" href="details.html" hidden>Let's go! <span aria-hidden="true">→</span></a>
+    </div>
+    <div class="meme-sticker ready-sticker" aria-live="polite" aria-label="Reaction sticker">
+      <span class="sticker-spark ready-spark-one" aria-hidden="true">✧</span>
+      <img class="sticker-gif" id="ready-gif" alt="Smiling Shrek GIF" hidden>
+      <span class="ready-face" id="ready-face" aria-hidden="true">🥺</span>
+      <span class="sticker-caption" id="ready-caption">ready ready</span>
+      <span class="sticker-spark ready-spark-two" aria-hidden="true">♡</span>
+    </div>
+    <audio class="background-audio" id="background-music" preload="none" loop data-track-id="ulit-agad" data-track-title="Ulit Agad" data-autoplay-continuation="true">
+      <source src="music/Grizzy%20Bub%20-%20ULTI%20AGAD.mp3" type="audio/mpeg">
+    </audio>
+    <button class="music-toggle" id="music-toggle" type="button" aria-pressed="false" aria-label="Play Ulit Agad">
+      <span class="music-toggle-icon" aria-hidden="true">♫</span>
+      <span class="music-toggle-text">play music</span>
+    </button>
+  </main>
+</body>
+</html>

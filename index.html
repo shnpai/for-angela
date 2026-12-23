@@ -1,0 +1,231 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#d94e69">
+  <title>A Little Gift for You</title>
+  <script src="pages.js" defer></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500;1,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="pages.css">
+</head>
+<body class="ampao-page">
+  <canvas class="ampao-confetti" id="ampao-confetti" aria-hidden="true"></canvas>
+
+  <audio class="background-audio" id="background-music" preload="none" loop data-track-title="All I Want for Christmas Is You">
+    <source src="music/uri%20mariah.mp3" type="audio/mpeg">
+  </audio>
+
+  <button class="music-toggle" id="music-toggle" type="button" aria-pressed="false" aria-label="Play All I Want for Christmas Is You">
+    <span class="music-toggle-icon" aria-hidden="true">♫</span>
+    <span class="music-toggle-text">play music</span>
+  </button>
+
+  <main class="ampao-screen">
+    <div class="ampao-copy">
+      <p>special delivery</p>
+      <h1>For you,<br><em>baby</em></h1>
+    </div>
+
+    <button class="ampao-envelope" id="ampao-envelope" type="button" aria-expanded="false" aria-label="Open your ampao">
+      <span class="ampao-flap" aria-hidden="true"></span>
+      <span class="ampao-front" aria-hidden="true">
+        <span class="ampao-wave ampao-wave-left"></span>
+        <span class="ampao-wave ampao-wave-right"></span>
+        <span class="ampao-seal"><span>福</span></span>
+      </span>
+      <span class="ampao-shadow" aria-hidden="true"></span>
+    </button>
+
+    <section class="ampao-letter" id="ampao-letter" aria-hidden="true">
+      <button class="letter-close" id="letter-close" type="button" aria-label="Close letter">×</button>
+      <p class="letter-kicker">before you open the real surprise...</p>
+      <h2>send me a kiss?</h2>
+      <p class="letter-text" id="kiss-tease" aria-live="polite">pwede na siguro isa</p>
+      <div class="kiss-form">
+        <div class="kiss-play-area" id="kiss-play-area">
+          <button id="kiss-button" type="button" aria-label="Send a kiss">
+            <span class="kiss-button-emoji" aria-hidden="true">💋</span>
+            <span id="kiss-button-text">send me a kiss!</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <div class="kiss-burst" id="kiss-burst" aria-hidden="true">
+      <span>💋</span><span>💖</span><span>💋</span><span>💗</span><span>💋</span>
+      <span>💕</span><span>💋</span><span>♡</span><span>💋</span><span>💘</span>
+    </div>
+  </main>
+
+  <script>
+    const envelope = document.querySelector("#ampao-envelope");
+    const letter = document.querySelector("#ampao-letter");
+    const closeButton = document.querySelector("#letter-close");
+    const kissButton = document.querySelector("#kiss-button");
+    const kissButtonText = document.querySelector("#kiss-button-text");
+    const kissTease = document.querySelector("#kiss-tease");
+    const kissPlayArea = document.querySelector("#kiss-play-area");
+    const kissBurst = document.querySelector("#kiss-burst");
+    const confettiCanvas = document.querySelector("#ampao-confetti");
+    const kissesNeeded = 5;
+    const kissPrompts = [
+      "awhh, one more?",
+      "isa pa isa pa isa paaaaa",
+      "LAST NA",
+      "HAHAHAHAHAHAHA"
+    ];
+    let kissesSent = 0;
+    let buttonDodges = 0;
+    envelope.addEventListener("click", () => {
+      const isOpen = envelope.classList.toggle("is-open");
+      envelope.setAttribute("aria-expanded", String(isOpen));
+      letter.classList.toggle("is-open", isOpen);
+      letter.setAttribute("aria-hidden", String(!isOpen));
+      if (isOpen) setTimeout(() => kissButton.focus(), 380);
+    });
+
+    closeButton.addEventListener("click", () => {
+      envelope.classList.remove("is-open");
+      envelope.setAttribute("aria-expanded", "false");
+      letter.classList.remove("is-open");
+      letter.setAttribute("aria-hidden", "true");
+    });
+
+    function resizeConfettiCanvas() {
+      const ratio = window.devicePixelRatio || 1;
+      confettiCanvas.width = Math.floor(window.innerWidth * ratio);
+      confettiCanvas.height = Math.floor(window.innerHeight * ratio);
+      confettiCanvas.style.width = `${window.innerWidth}px`;
+      confettiCanvas.style.height = `${window.innerHeight}px`;
+    }
+
+    function burstConfetti() {
+      resizeConfettiCanvas();
+      const ctx = confettiCanvas.getContext("2d");
+      const ratio = window.devicePixelRatio || 1;
+      const colors = ["#d94e69", "#f2bd59", "#fff1dc", "#73b8c9", "#9e263f"];
+      const particles = Array.from({ length: 130 }, (_, index) => {
+        const angle = (Math.PI * 2 * index) / 130 + Math.random() * 0.25;
+        const speed = 5 + Math.random() * 9;
+        return {
+          x: window.innerWidth * ratio * 0.5,
+          y: window.innerHeight * ratio * 0.58,
+          vx: Math.cos(angle) * speed * ratio,
+          vy: Math.sin(angle) * speed * ratio - 5 * ratio,
+          gravity: 0.16 * ratio,
+          size: (5 + Math.random() * 7) * ratio,
+          rotation: Math.random() * Math.PI,
+          spin: (Math.random() - 0.5) * 0.18,
+          color: colors[index % colors.length]
+        };
+      });
+
+      let frames = 0;
+      function animate() {
+        ctx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+        particles.forEach((particle) => {
+          particle.vy += particle.gravity;
+          particle.x += particle.vx;
+          particle.y += particle.vy;
+          particle.rotation += particle.spin;
+          ctx.save();
+          ctx.translate(particle.x, particle.y);
+          ctx.rotate(particle.rotation);
+          ctx.fillStyle = particle.color;
+          ctx.fillRect(-particle.size / 2, -particle.size / 4, particle.size, particle.size / 2);
+          ctx.restore();
+        });
+
+        frames += 1;
+        if (frames < 150) requestAnimationFrame(animate);
+        else ctx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+      }
+      animate();
+    }
+
+    function showKissBurst() {
+      kissBurst.classList.remove("is-active");
+      void kissBurst.offsetWidth;
+      kissBurst.classList.add("is-active");
+    }
+
+    function moveKissButton() {
+      const areaBounds = kissPlayArea.getBoundingClientRect();
+      const evasions = kissesSent + buttonDodges;
+      const scale = Math.pow(0.85, evasions);
+      const buttonWidth = kissButton.offsetWidth * scale;
+      const buttonHeight = kissButton.offsetHeight * scale;
+      const maxLeft = Math.max(0, areaBounds.width - buttonWidth);
+      const maxTop = Math.max(0, areaBounds.height - buttonHeight);
+      const currentBounds = kissButton.getBoundingClientRect();
+      const currentLeft = currentBounds.left - areaBounds.left;
+      const currentTop = currentBounds.top - areaBounds.top;
+      const minDistance = Math.min(30 + evasions * 32, Math.hypot(maxLeft, maxTop) * 0.8);
+      let destination = { left: 0, top: 0, distance: -1 };
+
+      for (let attempt = 0; attempt < 100; attempt += 1) {
+        const left = Math.random() * maxLeft;
+        const top = Math.random() * maxTop;
+        const distance = Math.hypot(left - currentLeft, top - currentTop);
+        if (distance > destination.distance) destination = { left, top, distance };
+        if (distance >= minDistance) {
+          destination = { left, top, distance };
+          break;
+        }
+      }
+
+      kissButton.style.left = `${destination.left}px`;
+      kissButton.style.top = `${destination.top}px`;
+      kissButton.style.transform = `scale(${scale})`;
+    }
+
+    kissButton.addEventListener("pointerenter", (event) => {
+      if (event.pointerType !== "mouse" || buttonDodges >= 2 || kissesSent >= kissesNeeded) return;
+      buttonDodges += 1;
+      kissTease.textContent = buttonDodges === 1 ? "isa pa, wala kang choice" : "asa";
+      moveKissButton();
+    });
+
+    window.addEventListener("resize", resizeConfettiCanvas);
+    resizeConfettiCanvas();
+
+    function sendKiss() {
+      const openingMusic = document.querySelector("#background-music");
+      openingMusic.pause();
+      sessionStorage.setItem("playUlitAgad", "true");
+      showKissBurst();
+      burstConfetti();
+      kissButton.disabled = true;
+      envelope.classList.add("is-accepted");
+
+      setTimeout(() => document.body.classList.add("ampao-leaving"), 850);
+      setTimeout(() => window.location.href = "hey.html", 1500);
+    }
+
+    kissButton.addEventListener("click", () => {
+      kissesSent += 1;
+      if (kissesSent >= kissesNeeded) {
+        kissTease.textContent = "THANKS. Come on in :p";
+        sendKiss();
+        return;
+      }
+
+      showKissBurst();
+      kissTease.textContent = kissPrompts[kissesSent - 1];
+      kissButtonText.textContent = "one more?";
+      kissButton.setAttribute("aria-label", "Send one more kiss");
+      moveKissButton();
+    });
+  </script>
+</body>
+</html>ontent = kissPrompts[kissesSent - 1];
+      kissButtonText.textContent = "one more?";
+      kissButton.setAttribute("aria-label", "Send one more kiss");
+      moveKissButton();
+    });
+  </script>
+</body>
+</html>
