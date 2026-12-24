@@ -1,4 +1,4 @@
-﻿<!doctype html>
+<!doctype html>
 <html lang="en">
 <head>
   <meta charset="utf-8">
@@ -14,7 +14,7 @@
 <body class="ampao-page">
   <canvas class="ampao-confetti" id="ampao-confetti" aria-hidden="true"></canvas>
 
-  <audio class="background-audio" id="background-music" preload="none" loop data-track-title="All I Want for Christmas Is You">
+  <audio class="background-audio" id="background-music" preload="none" loop data-track-id="all-i-want-for-christmas" data-track-title="All I Want for Christmas Is You" data-autoplay="true" data-autoplay-continuation="true">
     <source src="music/uri%20mariah.mp3" type="audio/mpeg">
   </audio>
 
@@ -215,13 +215,6 @@
 
       showKissBurst();
       kissTease.textContent = kissPrompts[kissesSent - 1];
-      kissButtonText.textContent = "one more?";
-      kissButton.setAttribute("aria-label", "Send one more kiss");
-      moveKissButton();
-    });
-  </script>
-</body>
-</html>ontent = kissPrompts[kissesSent - 1];
       kissButtonText.textContent = "one more?";
       kissButton.setAttribute("aria-label", "Send one more kiss");
       moveKissButton();
