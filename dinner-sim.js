@@ -102,6 +102,8 @@ if (restaurantCard) {
   const orderStatus = document.querySelector("#order-status");
   const placeOrderButton = document.querySelector("#place-order");
   const letterScene = document.querySelector("#letter-table-scene");
+  const letterStage = document.querySelector("#letter-stage");
+  const letterSceneTitle = document.querySelector("#letter-scene-title");
   const herBubble = document.querySelector("#her-bubble");
   const meBubble = document.querySelector("#me-bubble");
   const letterPeople = Array.from(letterScene.querySelectorAll(".letter-person"));
@@ -110,6 +112,8 @@ if (restaurantCard) {
   const loveLetter = document.querySelector("#love-letter");
   const letterMessage = document.querySelector("#letter-message");
   const letterClose = document.querySelector("#letter-close");
+  const finishLetterButton = document.querySelector("#finish-letter");
+  const dinnerFinale = document.querySelector("#dinner-finale");
   const restartDinnerLetter = document.querySelector("#restart-dinner-letter");
   const selectedMains = new Set();
   const selectedSides = new Set();
@@ -138,7 +142,11 @@ if (restaurantCard) {
     letterPeople.forEach((person) => person.classList.remove("is-speaking"));
     letterExclamation.hidden = true;
     letterEnvelopeWrap.hidden = true;
-    restartDinnerLetter.hidden = true;
+    dinnerFinale.hidden = true;
+    dinnerFinale.classList.remove("is-revealed");
+    letterStage.classList.remove("is-finished");
+    letterSceneTitle.hidden = false;
+    letterStage.setAttribute("aria-labelledby", "letter-scene-title");
     servedMeal.hidden = true;
     loveLetter.hidden = false;
     letterMessage.hidden = true;
@@ -329,7 +337,10 @@ if (restaurantCard) {
     letterScene.classList.add("letter-is-open");
     document.body.classList.add("letter-is-open");
     document.documentElement.classList.add("letter-is-open");
-    requestAnimationFrame(() => letterMessage.classList.add("is-open"));
+    requestAnimationFrame(() => {
+      letterMessage.classList.add("is-open");
+      letterClose.focus();
+    });
   });
 
   letterClose.addEventListener("click", () => {
@@ -339,7 +350,22 @@ if (restaurantCard) {
     document.documentElement.classList.remove("letter-is-open");
     letterMessage.hidden = true;
     loveLetter.hidden = false;
-    restartDinnerLetter.hidden = false;
+    loveLetter.focus();
+  });
+
+  finishLetterButton.addEventListener("click", () => {
+    letterMessage.classList.remove("is-open");
+    letterMessage.hidden = true;
+    letterScene.classList.remove("letter-is-open");
+    document.body.classList.remove("letter-is-open");
+    document.documentElement.classList.remove("letter-is-open");
+    letterEnvelopeWrap.hidden = true;
+    letterStage.classList.add("is-finished");
+    letterSceneTitle.hidden = true;
+    letterStage.setAttribute("aria-labelledby", "dinner-finale-title");
+    dinnerFinale.hidden = false;
+    requestAnimationFrame(() => dinnerFinale.classList.add("is-revealed"));
+    restartDinnerLetter.focus();
   });
 
   function restartDinner() {
