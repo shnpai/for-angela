@@ -314,9 +314,9 @@ body.dinner-page.ride-page::before { opacity: .28 !important; }
 .restaurant-card { width: 100%; flex: 1; margin: 18px auto 0; padding: clamp(22px, 2.5vw, 36px) clamp(28px, 5vw, 72px); border: 1px solid rgba(255, 255, 255, .9); border-radius: 34px; background: rgba(255, 252, 244, .94); box-shadow: 0 24px 70px rgba(111, 46, 67, .13); }
 .restaurant-topline { margin-bottom: clamp(22px, 3vh, 32px); display: flex; align-items: center; justify-content: center; gap: 14px; color: var(--muted); font-size: .76rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; }
 .restaurant-mark { color: var(--gold); font-size: 1.1rem; }
-.restaurant-stage { min-height: clamp(480px, 60svh, 620px); display: grid; align-content: center; animation: stage-arrive .75s cubic-bezier(.2, .75, .25, 1) both; }
+.restaurant-stage { min-height: clamp(480px, 60svh, 620px); display: grid; align-content: center; animation: stage-arrive .75s cubic-bezier(.2, .75, .25, 1) backwards; }
 
-@keyframes stage-arrive { from { opacity: 0; transform: translateY(12px) scale(.99); } to { opacity: 1; transform: translateY(0) scale(1); } }
+@keyframes stage-arrive { from { opacity: 0; transform: translateY(12px) scale(.99); } to { opacity: 1; transform: none; } }
 
 .seat-transition {
   position: fixed;
@@ -548,8 +548,8 @@ body.dinner-page.ride-page::before { opacity: .28 !important; }
 .letter-seal { width: 38px; height: 38px; position: absolute; top: -19px; display: grid; place-items: center; border: 3px solid #a91d3b; border-radius: 50%; color: #fff1dc; background: var(--rose); box-shadow: 0 5px 12px rgba(111,46,67,.22); font-size: .9rem; }
 .letter-label { font-family: var(--serif); font-size: 1.15rem; }.letter-hint { color: var(--muted); font-size: .68rem; letter-spacing: .04em; }
 .letter-exclamation { width: 48px; height: 48px; position: absolute; z-index: 5; top: -18px; right: -8px; display: grid; place-items: center; border: 3px solid white; border-radius: 50%; color: white; background: var(--rose); box-shadow: 0 6px 18px rgba(24,10,20,.28); font-size: 1.7rem; font-weight: 800; cursor: pointer; animation: letter-pop .55s cubic-bezier(.2,1.8,.4,1) both, letter-pulse 1.2s .6s ease-in-out infinite; }
-.letter-message { width: min(760px, calc(100vw - 40px)); max-height: min(88svh, 880px); position: fixed; z-index: 100; top: 50%; left: 50%; padding: clamp(46px,5vw,64px) clamp(38px,6vw,76px) clamp(36px,4vw,48px); overflow: auto; display: flex; flex-direction: column; border: 1px solid #dfc28d; border-radius: 4px; color: #513344; background-color: #fffaf0; background-image: repeating-linear-gradient(0deg, transparent 0, transparent 31px, rgba(217,78,105,.06) 32px); box-shadow: 0 30px 90px rgba(24,10,20,.55), inset 0 0 0 9px rgba(242,189,89,.10); text-align: left; font-family: var(--serif); font-size: clamp(1rem,1.55vw,1.1rem); line-height: 1.72; opacity: 0; transform: translate(-50%,-42%) scale(.25) rotate(-8deg); transform-origin: center; }
-.letter-message::after { content: ""; position: absolute; z-index: -1; inset: 13px; border: 1px solid rgba(216,173,105,.38); pointer-events: none; }
+.letter-message { width: min(760px, calc(100vw - 40px)); max-height: min(88svh, 880px); position: fixed; z-index: 100; top: 50%; left: 50%; padding: clamp(46px,5vw,64px) clamp(38px,6vw,76px) clamp(36px,4vw,48px); overflow: auto; overscroll-behavior: contain; scrollbar-color: var(--rose) rgba(111,46,67,.08); scrollbar-width: thin; display: flex; flex-direction: column; border: 1px solid #dfc28d; border-radius: 22px; color: #513344; background-color: #fffaf0; background-image: repeating-linear-gradient(0deg, transparent 0, transparent 31px, rgba(217,78,105,.06) 32px); box-shadow: 0 30px 90px rgba(24,10,20,.55), 0 0 0 100vmax rgba(36,16,29,.32), inset 0 0 0 1px rgba(216,173,105,.3), inset 0 0 0 9px rgba(242,189,89,.10); text-align: left; font-family: var(--serif); font-size: clamp(1rem,1.55vw,1.1rem); line-height: 1.72; opacity: 0; transform: translate(-50%,-42%) scale(.25) rotate(-8deg); transform-origin: center; }
+html.letter-is-open { overflow: hidden; }
 .letter-message.is-open { animation: letter-unfold .9s cubic-bezier(.2,.8,.2,1) forwards; }
 .letter-close { width: 38px; height: 38px; position: sticky; z-index: 2; top: 12px; align-self: flex-end; flex: 0 0 auto; margin: -44px -16px 4px 0; display: grid; place-items: center; border: 1px solid rgba(111,46,67,.16); border-radius: 50%; color: var(--wine); background: rgba(255,252,244,.96); box-shadow: 0 5px 14px rgba(111,46,67,.09); cursor: pointer; font-family: var(--sans); font-size: 1.35rem; line-height: 1; }
 .letter-close:hover { background: white; transform: rotate(8deg); }
@@ -626,7 +626,7 @@ body.dinner-page.ride-page::before { opacity: .28 !important; }
   .love-letter { min-height: 96px; padding: 12px 5px; }
   .letter-label { font-size: .95rem; }
   .letter-exclamation { width: 40px; height: 40px; }
-  .letter-message { width: calc(100vw - 20px); max-height: calc(100svh - 24px); padding: 52px 22px 32px; font-size: .96rem; line-height: 1.68; }
+  .letter-message { width: calc(100vw - 20px); max-height: calc(100svh - 24px); padding: 52px 22px 32px; border-radius: 18px; font-size: .96rem; line-height: 1.68; }
   .letter-close { margin: -40px -12px 4px 0; }
   .letter-ornament { margin-bottom: 8px; }
   .letter-body-copy { margin-bottom: .82em; }
