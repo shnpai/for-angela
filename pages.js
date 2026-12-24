@@ -271,4 +271,13 @@ if (backgroundMusic && musicToggle) {
   } else if (!musicUserPaused) {
     setMusicPlaying(false);
   }
+
+  const startMusicOnFirstGesture = () => {
+    if (backgroundMusic.paused && !musicUserPaused) {
+      startMusic(false);
+    }
+  };
+
+  window.addEventListener("pointerdown", startMusicOnFirstGesture, { once: true });
+  window.addEventListener("keydown", startMusicOnFirstGesture, { once: true });
 }
