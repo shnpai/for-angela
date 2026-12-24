@@ -145,6 +145,7 @@ if (restaurantCard) {
     letterMessage.classList.remove("is-open");
     letterScene.classList.remove("letter-is-open");
     document.body.classList.remove("letter-is-open");
+    document.documentElement.classList.remove("letter-is-open");
   }
 
   function revealBubble(bubble, speaker) {
@@ -327,6 +328,7 @@ if (restaurantCard) {
     letterMessage.hidden = false;
     letterScene.classList.add("letter-is-open");
     document.body.classList.add("letter-is-open");
+    document.documentElement.classList.add("letter-is-open");
     requestAnimationFrame(() => letterMessage.classList.add("is-open"));
   });
 
@@ -334,6 +336,7 @@ if (restaurantCard) {
     letterMessage.classList.remove("is-open");
     letterScene.classList.remove("letter-is-open");
     document.body.classList.remove("letter-is-open");
+    document.documentElement.classList.remove("letter-is-open");
     letterMessage.hidden = true;
     loveLetter.hidden = false;
     restartDinnerLetter.hidden = false;
