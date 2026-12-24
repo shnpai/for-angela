@@ -114,6 +114,8 @@ if (restaurantCard) {
   const letterClose = document.querySelector("#letter-close");
   const finishLetterButton = document.querySelector("#finish-letter");
   const dinnerFinale = document.querySelector("#dinner-finale");
+  const finaleKissBurst = document.querySelector("#final-kiss-burst");
+  const sendKissButton = document.querySelector("#send-kiss");
   const restartDinnerLetter = document.querySelector("#restart-dinner-letter");
   const selectedMains = new Set();
   const selectedSides = new Set();
@@ -144,6 +146,8 @@ if (restaurantCard) {
     letterEnvelopeWrap.hidden = true;
     dinnerFinale.hidden = true;
     dinnerFinale.classList.remove("is-revealed");
+    finaleKissBurst.replaceChildren();
+    sendKissButton.classList.remove("is-kissing");
     letterStage.classList.remove("is-finished");
     letterSceneTitle.hidden = false;
     letterStage.setAttribute("aria-labelledby", "letter-scene-title");
@@ -160,6 +164,30 @@ if (restaurantCard) {
     [herBubble, meBubble].forEach((item) => item.classList.remove("is-visible"));
     bubble.classList.add("is-visible");
     letterPeople.forEach((person) => person.classList.toggle("is-speaking", person === speaker));
+  }
+
+  function sendKissBurst() {
+    const kissEmojis = ["💋", "💖", "💋", "💗", "💕", "💘", "💋", "♡"];
+
+    kissEmojis.forEach((emoji) => {
+      const particle = document.createElement("span");
+      const angle = Math.random() * Math.PI * 2;
+      const distance = 90 + Math.random() * 85;
+      particle.className = "kiss-particle";
+      particle.textContent = emoji;
+      particle.style.setProperty("--kiss-x", `${Math.cos(angle) * distance}px`);
+      particle.style.setProperty("--kiss-y", `${Math.sin(angle) * distance}px`);
+      particle.style.setProperty("--kiss-turn", `${(Math.random() - 0.5) * 90}deg`);
+      particle.style.setProperty("--kiss-delay", `${Math.random() * 100}ms`);
+      finaleKissBurst.append(particle);
+
+      if (reducedMotion) {
+        particle.classList.add("is-static");
+        window.setTimeout(() => particle.remove(), 1200);
+      } else {
+        particle.addEventListener("animationend", () => particle.remove(), { once: true });
+      }
+    });
   }
 
   sitButton.addEventListener("click", () => {
@@ -364,8 +392,18 @@ if (restaurantCard) {
     letterSceneTitle.hidden = true;
     letterStage.setAttribute("aria-labelledby", "dinner-finale-title");
     dinnerFinale.hidden = false;
-    requestAnimationFrame(() => dinnerFinale.classList.add("is-revealed"));
-    restartDinnerLetter.focus();
+    requestAnimationFrame(() => {
+      dinnerFinale.classList.add("is-revealed");
+      sendKissBurst();
+      sendKissButton.focus();
+    });
+  });
+
+  sendKissButton.addEventListener("click", () => {
+    sendKissBurst();
+    sendKissButton.classList.remove("is-kissing");
+    void sendKissButton.offsetWidth;
+    sendKissButton.classList.add("is-kissing");
   });
 
   function restartDinner() {
